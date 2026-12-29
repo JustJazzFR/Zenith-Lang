@@ -1,0 +1,21 @@
+//this better work.
+
+linked fnt main() ~> void
+	a<int> = 10;
+	b<int@> -> @a;
+	std:logging:write("Address of a: @{b}\n");
+
+	c<int*> => 4;
+	std:logging:write("Address of c: @{c}\n");
+	std:logging:write("Value of c: *{c}\n");
+	clear c;
+
+	for i<int> from 0 to 10
+		a += i;
+	end
+
+	array<int[]> = {1, 2, 3, 4};
+	for i<int@> in array
+		i += 67;
+	end
+end

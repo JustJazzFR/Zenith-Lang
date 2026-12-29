@@ -1,0 +1,55 @@
++ std:{logging:write, fmt:to_string, mem:size_of};
+
+pub Vector<T> :: linkable struct
+		priv items<T*[]>,
+		priv size<os_size>,
+end
+
+pub linked fnt Vector<T>:new(data<T[]>) ~> self
+	self:items => |data.len|;
+	self:items = data;
+	self:size = data.len;
+end
+
+pub linked deferred fnt Vector<T>:free()
+	clear self:items;
+end
+
+pub linked fnt Vector<T>:push(item<T>)
+	self:items => |size_of(T) * self:size + 1|;
+	++self:size;
+	self:items[self:size - 1] = item;
+end
+
+pub linked fnt Vector<T>:pop() ~> T*
+	last<T*> => self:items[self:size - 1];
+	self:items => |size_of(T) * self:size - 1|;
+	--self:size;
+	ret last;
+end
+
+pub linked fnt Vector<T>:len() ~> os_size
+	ret self:size;
+end
+
+pub linked fnt Vector<T>:empty() ~> bool
+	ret self:size == 0;
+end
+
+$formatter
+pub linked fnt Vector<T>:fmt() |req T:$formatter fmt()| ~> byte[] emit std:fmt:Err
+	formatted<byte[]> = std:fmt:concat("Items: [", for self:items:$formatter fmt() catch !!, "]\n");
+	formatted = std:fmt:concat("Size: ", to_string(self:size), "\n");
+    ret formatted emit !!;
+end
+
+linked fnt main()
+	list<Vector<int>> = :new({1, 2, 3});
+	list:push(4);
+	list:push(5);
+	write("List: #{list}\n");
+	write("Size: ?{list.len()}\n");
+
+	write("Last: ?{list.pop()}\n");
+	write("Size: ?{list.len()}\n");
+end
